@@ -1,0 +1,25 @@
+{
+  "name": "CRAGuard Hub",
+  "url": "https://ngrey9.github.io/craguard/",
+  "hook_attributes": {
+    "url": "https://craguard-hub.example/webhooks/github",
+    "active": true
+  },
+  "redirect_url": "https://craguard-hub.example/",
+  "callback_urls": [
+    "https://craguard-hub.example/auth/github/callback"
+  ],
+  "setup_url": "https://craguard-hub.example/?setup=complete",
+  "description": "Continuous Post-Release EU Cyber Resilience Act (CRA) Article 14 Compliance Hub. Generates CycloneDX 1.6 SBOMs and OpenVEX v0.2.0 documents, tracks 24h ENISA Early Warning SLA countdowns across historical releases, and prepares ENISA CSIRT drafts.",
+  "public": true,
+  "default_events": [
+    "release",
+    "push"
+  ],
+  "default_permissions": {
+    "contents": "read",
+    "metadata": "read",
+    "issues": "write",
+    "vulnerability_alerts": "read"
+  }
+}

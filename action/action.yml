@@ -1,0 +1,66 @@
+name: 'CRAGuard EU CRA Article 14 SBOM & OpenVEX Gate'
+description: 'Generates CycloneDX 1.6 SBOM & OpenVEX v0.2.0, checks OSV/CISA-KEV 24h ENISA Early Warning SLA, and uploads release snapshots to CRAGuard Hub.'
+author: 'Nguyen Thanh Nhan (VeriStack Studio)'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  target-path:
+    description: 'Lockfile or project directory to scan (package-lock.json, Cargo.lock, requirements.txt, pyproject.toml).'
+    required: false
+    default: '.'
+  cli-path:
+    description: 'Optional path to compiled craguard Rust CLI binary. Falls back to built-in Node 24 scanner if omitted.'
+    required: false
+    default: ''
+  advisories-path:
+    description: 'Optional path to custom OSV/CISA-KEV JSON advisory catalog.'
+    required: false
+    default: ''
+  sbom-out:
+    description: 'Output file path for generated CycloneDX 1.6 JSON SBOM.'
+    required: false
+    default: 'craguard-sbom.cdx.json'
+  vex-out:
+    description: 'Output file path for generated OpenVEX v0.2.0 JSON document.'
+    required: false
+    default: 'craguard-vex.openvex.json'
+  api-url:
+    description: 'Optional self-hosted CRAGuard Hub HTTPS base URL to upload release snapshots.'
+    required: false
+    default: ''
+  api-key:
+    description: 'Optional CRAGuard Hub API key for /api/releases/ingest.'
+    required: false
+    default: ''
+  release-tag:
+    description: 'Release tag for snapshot tracking (defaults to GITHUB_REF_NAME or v0.0.0).'
+    required: false
+    default: ''
+  fail-on-exploited:
+    description: 'Exit with code 2 when an actively exploited vulnerability requires 24h ENISA reporting (true/false).'
+    required: false
+    default: 'true'
+  timeout-ms:
+    description: 'HTTP timeout in milliseconds when uploading to CRAGuard Hub.'
+    required: false
+    default: '5000'
+
+outputs:
+  sbom-path:
+    description: 'Path to generated CycloneDX 1.6 JSON SBOM.'
+  vex-path:
+    description: 'Path to generated OpenVEX v0.2.0 JSON.'
+  components-count:
+    description: 'Number of software components scanned.'
+  exploited-count:
+    description: 'Number of actively exploited (KEV) vulnerabilities detected.'
+  enisa-24h-required:
+    description: 'Whether an EU CRA Article 14 24h ENISA Early Warning is required (true/false).'
+  compliance-status:
+    description: 'Summary status (CLEAN or ENISA_24H_ACTION_REQUIRED).'
+
+runs:
+  using: 'node24'
+  main: 'dist/index.mjs'

@@ -1,0 +1,6 @@
+# EU Medical Device Python Service Dependencies
+Jinja2==3.1.3 \
+    --hash=sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+requests[security]>=2.31.0,<3.0; python_version >= "3.11" # inline comment
+Django_Rest.Framework==3.15.2
+-r extra-ignored.txt

@@ -1,0 +1,23 @@
+[package]
+name = "craguard"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+authors = ["Nguyen Thanh Nhan <nguyennhanqng123@gmail.com>"]
+description = "Zero-dependency EU Cyber Resilience Act (CRA) Article 14 CLI: CycloneDX 1.6 SBOM, OpenVEX v0.2.0, and 24h ENISA Early Warning SLA scanner"
+license = "MIT"
+readme = "../README.md"
+repository = "https://github.com/NGrey9/craguard"
+homepage = "https://ngrey9.github.io/craguard/"
+documentation = "https://ngrey9.github.io/craguard/"
+keywords = ["sbom", "cyclonedx", "openvex", "eu-cra", "supply-chain"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = "symbols"
+panic = "abort"

@@ -1,0 +1,49 @@
+{
+  "name": "craguard-hub-server",
+  "version": "1.0.0",
+  "description": "CRAGuard Hub — GitHub Marketplace App & EU CRA Article 14 Continuous Post-Release Monitoring Server (CycloneDX 1.6, OpenVEX v0.2.0, 24h ENISA Early Warning SLA)",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node --no-warnings=ExperimentalWarning dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "eu-cra",
+    "cyber-resilience-act",
+    "enisa",
+    "cyclonedx",
+    "sbom",
+    "openvex",
+    "github-app",
+    "polar-sh"
+  ],
+  "author": "Nguyen Thanh Nhan <nguyennhanqng123@gmail.com> (https://ngrey9.github.io/veristack-studio/)",
+  "homepage": "https://ngrey9.github.io/craguard/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NGrey9/craguard.git",
+    "directory": "hub"
+  },
+  "bugs": {
+    "url": "https://github.com/NGrey9/craguard/issues"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "fastify": "^5.7.4"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  }
+}

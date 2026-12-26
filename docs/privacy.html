@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — CRAGuard (VeriStack Studio)</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">CG</span>
+        <span>
+          CRAGuard
+          <span class="brand-sub">VeriStack Studio · Privacy Policy</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="./index.html">Overview</a></li>
+          <li><a href="./terms.html">Terms</a></li>
+          <li><a href="./refund.html">Refund Policy</a></li>
+          <li><a href="https://github.com/NGrey9/craguard" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="legal-wrap">
+    <p><a href="./index.html">&larr; Back to CRAGuard Documentation</a></p>
+    <h1>Privacy Policy</h1>
+    <p><strong>Effective Date:</strong> 26 December 2026 · <strong>Maintainer:</strong> Nguyen Thanh Nhan / VeriStack Studio (NGrey9)</p>
+
+    <h2>1. Zero Telemetry in CLI &amp; Static Documentation</h2>
+    <p>The open-source <code>craguard</code> Rust CLI runs 100% locally and offline with zero external dependencies and zero telemetry. This static documentation site hosted on GitHub Pages uses zero third-party analytics, advertising scripts, or tracking cookies.</p>
+
+    <h2>2. Data Minimisation in CRAGuard Hub</h2>
+    <p>When deployed (self-hosted or managed), CRAGuard Hub processes only software dependency metadata required for EU Cyber Resilience Act (CRA) Article 14 compliance: GitHub organization/repository identifiers, release tags, commit SHAs, CycloneDX 1.6 SBOM manifests (package names, versions, PURLs, cryptographic hashes), OpenVEX statements, and designated manufacturer contact details configured by your administrator. CRAGuard Hub does <strong>not</strong> store proprietary source code.</p>
+
+    <h2>3. Commercial Billing &amp; Merchant of Record</h2>
+    <p>Commercial subscriptions and software licenses offered through VeriStack Studio are processed via Polar.sh (Merchant of Record) or direct B2B invoicing. CRAGuard Hub never collects or stores payment card details; when Polar.sh webhooks are enabled on a Hub deployment, only subscription identifiers and entitlement tiers are recorded.</p>
+
+    <h2>4. Security Controls &amp; GDPR Contact</h2>
+    <p>All GitHub and Polar webhooks are cryptographically verified, outbound notification webhooks enforce HTTPS and SSRF IP/DNS/redirect guards, and audit logs use a SHA-256 hash chain. For access, export, correction, or deletion requests regarding any VeriStack Studio managed engagement, contact <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a> or visit <a href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">VeriStack Studio Contact</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nguyen Thanh Nhan / VeriStack Studio (NGrey9).</div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./refund.html">Refund Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

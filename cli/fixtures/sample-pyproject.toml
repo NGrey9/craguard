@@ -1,0 +1,15 @@
+[project]
+name = "eu-gateway-py"
+version = "0.9.0"
+dependencies = [
+    "Jinja2==3.1.4",
+    "urllib3>=2.2.3",
+    "PyYAML~=6.0.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.3"]
+
+[tool.poetry.dependencies]
+python = "^3.13"
+cryptography = { version = "^43.0.1", extras = ["ssh"] }

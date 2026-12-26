@@ -1,0 +1,16 @@
+{
+  "advisories": [
+    {
+      "id": "OSV-2026-CRA-001",
+      "cve": "CVE-2026-99001",
+      "ecosystem": "npm",
+      "package": "fastify",
+      "introduced": "5.0.0",
+      "fixed": "5.8.0",
+      "severity": "CRITICAL",
+      "actively_exploited": true,
+      "cisa_kev": true,
+      "summary": "Synthetic CRA Article 14 test KEV advisory for end-to-end verification"
+    }
+  ]
+}

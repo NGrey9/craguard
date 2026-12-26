@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify CLI, Action & Hub (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: hub/package-lock.json
+
+      - name: Rust CLI clippy (zero warnings)
+        working-directory: cli
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Rust CLI unit & integration tests
+        working-directory: cli
+        run: cargo test
+
+      - name: Rust CLI release build
+        working-directory: cli
+        run: cargo build --release
+
+      - name: Repo governance, docs & Action smoke tests (node --test)
+        run: node --test tests/verify-repo.test.mjs
+
+      - name: Install Hub dependencies
+        working-directory: hub
+        run: npm ci
+
+      - name: Hub TypeScript typecheck
+        working-directory: hub
+        run: npm run typecheck
+
+      - name: Hub production build
+        working-directory: hub
+        run: npm run build
+
+      - name: Hub & Companion Action E2E test suite
+        working-directory: hub
+        run: npm test

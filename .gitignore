@@ -1,0 +1,29 @@
+# Rust CLI build outputs
+cli/target/
+
+# Hub server dependencies, builds, and runtime data
+hub/node_modules/
+hub/dist/
+hub/data/
+
+# SQLite databases & journals
+*.db
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# Generated SBOM / OpenVEX artifacts
+craguard-sbom.cdx.json
+craguard-vex.openvex.json
+out-sbom.cdx.json
+out-vex.openvex.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log

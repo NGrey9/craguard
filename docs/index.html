@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRAGuard — Zero-Dependency Rust CLI &amp; Hub for EU CRA Article 14 Compliance</title>
+  <meta name="description" content="Open-source zero-dependency Rust CLI, CycloneDX 1.6 SBOM generator, OpenVEX v0.2.0 toolkit, Companion GitHub Action, and Continuous Post-Release Hub for EU Cyber Resilience Act (CRA) Article 14 compliance.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">CG</span>
+        <span>
+          CRAGuard
+          <span class="brand-sub">EU CRA Article 14 · Open Source (MIT)</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="#cra-article-14">EU CRA Art. 14</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#cli-examples">CLI Examples</a></li>
+          <li><a href="#comparison">Open Core vs Enterprise</a></li>
+          <li><a href="https://github.com/NGrey9/craguard" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a class="btn btn-primary btn-sm" href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">Enterprise Audit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            MIT Open Source · 0 External Rust Crates · EU CRA Art. 14 Live Since 11 Sep 2026
+          </span>
+          <h1>Continuous EU CRA Article 14 SBOM, OpenVEX &amp; 24h ENISA SLA Toolkit.</h1>
+          <p class="hero-lead">
+            One-shot CI scanners go blind the second a software release ships. <strong>CRAGuard</strong> pairs a
+            zero-dependency Rust CLI (<code>craguard</code>) with a self-hostable Fastify + SQLite WAL Monitoring Hub
+            and Companion GitHub Action so engineering teams generate spec-compliant <strong>CycloneDX 1.6 SBOMs</strong>,
+            maintain <strong>OpenVEX v0.2.0</strong> attestations, and track statutory <strong>24h / 72h / 14d</strong>
+            ENISA deadlines across historical releases.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/NGrey9/craguard" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            <a class="btn btn-secondary" href="https://github.com/NGrey9/craguard/releases" target="_blank" rel="noopener noreferrer">Releases (v1.0.0)</a>
+            <a class="btn btn-secondary" href="#cli-examples">CLI Quickstart</a>
+          </div>
+          <div class="trust-row">
+            <span>Zero external crates in Rust CLI</span>
+            <span>CycloneDX 1.6 &amp; OpenVEX v0.2.0</span>
+            <span>Maintained by Nguyen Thanh Nhan (VeriStack Studio)</span>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="EU CRA Article 14 statutory deadlines">
+          <div class="hero-panel-header">
+            <span>REGULATION (EU) 2024/2847 · ART. 14</span>
+            <span>STATUTORY SLA</span>
+          </div>
+          <ul class="sla-list">
+            <li class="sla-item">
+              <div>
+                <strong>Stage 1 — Early Warning</strong>
+                <small>Alert coordinator CSIRT &amp; ENISA upon awareness of an actively exploited vulnerability.</small>
+              </div>
+              <span class="pill pill-rose tabular">24 Hours</span>
+            </li>
+            <li class="sla-item">
+              <div>
+                <strong>Stage 2 — Vulnerability Notification</strong>
+                <small>Share initial severity, exploitation indicators, and corrective/mitigating measures.</small>
+              </div>
+              <span class="pill pill-amber tabular">72 Hours</span>
+            </li>
+            <li class="sla-item">
+              <div>
+                <strong>Stage 3 — Final Report</strong>
+                <small>Submit root-cause assessment and updated OpenVEX after mitigation is available.</small>
+              </div>
+              <span class="pill pill-teal tabular">14 Days</span>
+            </li>
+          </ul>
+          <p class="panel-footnote">
+            Deterministic CI exit codes: <code>0</code> Clean · <code>2</code> Actively exploited KEV (24h ENISA clock active) · <code>1</code> Operational/traversal error.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="metrics-strip" aria-label="Technical specifications">
+      <div class="container metrics-grid">
+        <div class="metric-card">
+          <div class="metric-value tabular">0 Crates</div>
+          <div class="metric-label">Pure Rust stdlib CLI (JSON, SHA-256, PURL, CycloneDX 1.6, OpenVEX v0.2.0)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value tabular">3 Ecosystems</div>
+          <div class="metric-label">Parses <code>package-lock.json</code>, <code>Cargo.lock</code>, <code>requirements.txt</code> &amp; <code>pyproject.toml</code></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value tabular">Post-Release</div>
+          <div class="metric-label">Stores immutable SBOM snapshots in SQLite WAL &amp; re-scans historical tags</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value tabular">MIT License</div>
+          <div class="metric-label">Auditable open-source core ready for self-hosting or enterprise rollout</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cra-article-14">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Why Post-Release Monitoring Matters</span>
+          <h2>Built Specifically for EU CRA Article 14 Evidence &amp; Deadlines</h2>
+          <p>
+            When an actively exploited vulnerability (such as a CISA KEV advisory) is disclosed six months after a product
+            release ships, teams have only 24 hours to identify every affected release artifact and prepare an Early Warning.
+            CRAGuard automates the technical evidence chain without adding opaque third-party SaaS dependencies.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="pill pill-teal">Standards Native</span>
+            <h3>CycloneDX 1.6 &amp; OpenVEX v0.2.0</h3>
+            <p>
+              Generates deterministic <code>urn:uuid</code> CycloneDX 1.6 JSON SBOMs with canonical PURLs and SHA-256/512
+              hashes, paired with OpenVEX v0.2.0 documents supporting <code>affected</code>, <code>not_affected</code>
+              (all 5 justifications), <code>fixed</code>, and <code>under_investigation</code>.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="pill pill-amber">Historical Re-Scanning</span>
+            <h3>Never Go Blind After Release Day</h3>
+            <p>
+              CRAGuard Hub persists release SBOM snapshots in SQLite WAL using atomic <code>BEGIN IMMEDIATE</code>
+              transactions. When new OSV or CISA KEV advisories arrive, <code>POST /api/monitor/scan</code> re-evaluates
+              every stored release tag and starts 24h/72h/14d countdowns immediately.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="pill pill-blue">Audit-Ready Outputs</span>
+            <h3>ENISA Drafts &amp; SHA-256 Audit Chain</h3>
+            <p>
+              Exports structured ENISA CSIRT Early Warning drafts in JSON and Markdown (with mandatory human-officer
+              checklists), OWASP CWE-1236 formula-safe CSV registers, and a cryptographically verifiable SHA-256
+              hash-chained audit log.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Defense-in-Depth Architecture</span>
+          <h2>Zero-Dependency Rust CLI + Hardened Fastify/SQLite Hub + GitHub Action</h2>
+          <p>
+            Every security boundary is verified by deterministic offline tests across Linux and Windows — from canonical
+            <code>--root</code> filesystem containment in Rust to strict CSP, HMAC, Polar Standard Webhooks, and SSRF IP/DNS
+            guards in the Hub server.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card card-featured">
+            <span class="pill pill-teal">cli/ · Rust 2024</span>
+            <h3>1. Zero-Dependency Rust CLI</h3>
+            <ul class="bullet-list">
+              <li>Zero external crates in <code>cli/Cargo.toml</code> — compiles cleanly offline with LTO.</li>
+              <li>Custom RFC 8259 JSON, FIPS 180-4 SHA-256, UTC ISO-8601 time, and PURL encoders.</li>
+              <li>Blocks <code>..</code> traversal, NUL bytes, and output escapes outside <code>--root</code>.</li>
+              <li>32 MiB bounded UTF-8 file reads prevent memory exhaustion on hostile inputs.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="pill pill-blue">hub/ · Node.js 24 + Fastify 5</span>
+            <h3>2. Continuous Monitoring Hub</h3>
+            <ul class="bullet-list">
+              <li>Built-in <code>node:sqlite</code> WAL persistence with verifiable SHA-256 audit chain.</li>
+              <li>Fail-closed <code>401</code> auth-locked dashboard, strict CSP (<code>default-src 'none'</code>), and XSS-safe DOM rendering.</li>
+              <li><code>X-Hub-Signature-256</code> &amp; Polar.sh <code>whsec_</code> replay-guarded webhooks.</li>
+              <li>IPv4/IPv6/NAT64/DNS/3xx SSRF guard on outbound Slack, Discord &amp; JSON alerts.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="pill pill-amber">action/ · Zero-Dep Node 24</span>
+            <h3>3. Companion GitHub Action</h3>
+            <ul class="bullet-list">
+              <li>Invokes compiled <code>craguard</code> binary or built-in zero-dep Node 24 fallback scanner.</li>
+              <li>Writes CycloneDX 1.6 SBOM and OpenVEX v0.2.0 files plus GitHub Action outputs.</li>
+              <li>Enforces HTTPS-only Hub upload with <code>redirect: 'error'</code> to protect bearer keys.</li>
+              <li>Exits with code <code>2</code> on KEV hits when <code>fail-on-exploited: 'true'</code>.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cli-examples">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">CLI Reference</span>
+          <h2>Run <code>craguard scan</code>, <code>craguard sbom</code> &amp; <code>craguard vex</code> Locally or in CI</h2>
+          <p>
+            Compile once with <code>cd cli &amp;&amp; cargo build --release</code> (Rust <code>&gt;= 1.88</code>) and run against
+            individual lockfiles, polyglot repositories, or previously generated CycloneDX 1.6 SBOMs.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="code-card">
+            <div class="code-card-head">
+              <span class="code-card-title">Scan &amp; Compute EU CRA Article 14 24h / 72h / 14d SLA</span>
+              <button class="copy-btn" type="button" data-copy-target="cmd-scan" data-label="Copy">Copy</button>
+            </div>
+            <pre><code id="cmd-scan">craguard scan ./fixtures/sample-package-lock.json \
+  --name eu-fintech-api \
+  --version 2.4.0 \
+  --detected-at 2026-12-26T00:00:00Z \
+  --now 2026-12-26T04:00:00Z \
+  --sbom-out sbom.cdx.json \
+  --vex-out vex.openvex.json</code></pre>
+            <p class="panel-footnote">
+              Matches components against built-in and custom OSV/CISA-KEV catalogs, writes both CycloneDX 1.6 SBOM and OpenVEX v0.2.0, and exits with code <code>2</code> if an actively exploited KEV requires a 24h ENISA Early Warning.
+            </p>
+          </article>
+
+          <article class="code-card">
+            <div class="code-card-head">
+              <span class="code-card-title">Generate OpenVEX v0.2.0 Attestation (<code>craguard vex</code>)</span>
+              <button class="copy-btn" type="button" data-copy-target="cmd-vex" data-label="Copy">Copy</button>
+            </div>
+            <pre><code id="cmd-vex">craguard vex ./fixtures/sample-requirements.txt \
+  --vuln CVE-2024-34064 \
+  --status not_affected \
+  --justification vulnerable_code_not_in_execute_path \
+  --author "Product Security Team" \
+  --out triage.openvex.json</code></pre>
+            <p class="panel-footnote">
+              Produces a spec-compliant OpenVEX v0.2.0 JSON document (<code>@context: https://openvex.dev/ns/v0.2.0</code>) with canonical justifications or automated scan-derived statements.
+            </p>
+          </article>
+
+          <article class="code-card">
+            <div class="code-card-head">
+              <span class="code-card-title">Generate CycloneDX 1.6 SBOM with Sandbox Containment</span>
+              <button class="copy-btn" type="button" data-copy-target="cmd-sbom" data-label="Copy">Copy</button>
+            </div>
+            <pre><code id="cmd-sbom">craguard sbom ./Cargo.lock \
+  --root . \
+  --name eu-iot-firmware \
+  --version 1.2.0 \
+  --out ./artifacts/sbom.cdx.json</code></pre>
+            <p class="panel-footnote">
+              Enforces canonical <code>--root</code> path containment so neither input nor output paths can escape the designated workspace directory.
+            </p>
+          </article>
+
+          <article class="code-card">
+            <div class="code-card-head">
+              <span class="code-card-title">Re-Scan Existing SBOM Against Custom Advisories</span>
+              <button class="copy-btn" type="button" data-copy-target="cmd-match" data-label="Copy">Copy</button>
+            </div>
+            <pre><code id="cmd-match">craguard match-advisories ./artifacts/sbom.cdx.json \
+  --advisories ./fixtures/sample-advisories.json \
+  --only-custom-advisories</code></pre>
+            <p class="panel-footnote">
+              Re-evaluates archived CycloneDX 1.6 SBOM JSON snapshots directly offline whenever new threat intelligence or CISA KEV entries are published.
+            </p>
+          </article>
+        </div>
+
+        <div class="exit-grid">
+          <div class="metric-card">
+            <div class="metric-value mono tabular">Exit 0</div>
+            <div class="metric-label">Clean scan — no actively exploited vulnerability requiring a 24h ENISA filing.</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value mono tabular">Exit 2</div>
+            <div class="metric-label">Actively exploited KEV matched — EU CRA Article 14 24h Early Warning clock triggered.</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value mono tabular">Exit 1</div>
+            <div class="metric-label">Operational failure — invalid flags, corrupt lockfile/JSON, or blocked path traversal.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="comparison">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Open Core &amp; Enterprise Readiness</span>
+          <h2>MIT Open Core vs. VeriStack Studio Enterprise Readiness Audits</h2>
+          <p>
+            Use the full Rust CLI, Companion Action, and self-hostable Hub forever under the MIT License — or partner with
+            <strong>VeriStack Studio</strong> for fixed-price EU CRA Article 14 readiness engineering, managed flat-org Hub
+            deployment (planned <code>$29</code> Pro / <code>$79</code> Scale per org via Polar.sh), and custom CI integration.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>MIT Open Core (<code>NGrey9/craguard</code>)</th>
+                <th>Enterprise Readiness Audit &amp; Managed Hub (VeriStack Studio)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Zero-Dependency Rust CLI (<code>sbom</code>, <code>vex</code>, <code>scan</code>)</td>
+                <td>Full MIT source &amp; binaries — free forever</td>
+                <td>Included + custom lockfile/ecosystem parsers &amp; signing workflows</td>
+              </tr>
+              <tr>
+                <td>CycloneDX 1.6 SBOM &amp; OpenVEX v0.2.0</td>
+                <td>Spec-compliant offline generation</td>
+                <td>Org-wide CI/CD templates, artifact archival &amp; VEX triage playbooks</td>
+              </tr>
+              <tr>
+                <td>Continuous Post-Release Hub (<code>hub/</code>)</td>
+                <td>Self-hostable MIT source (Fastify 5 + SQLite WAL)</td>
+                <td>Turnkey VPS/VPC deployment or flat per-org managed hosting (<code>$29/$79</code> planned)</td>
+              </tr>
+              <tr>
+                <td>EU CRA Article 14 Audit &amp; ENISA SRP Prep</td>
+                <td>JSON/Markdown draft templates &amp; CSV export</td>
+                <td>Fixed-price Readiness Audit &amp; CSIRT escalation runbook engineering</td>
+              </tr>
+              <tr>
+                <td>Security Assurance &amp; Support</td>
+                <td>GitHub Issues &amp; 48h security policy acknowledgement</td>
+                <td>Dedicated engineering SLA &amp; direct email/async milestone delivery</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cta-band">
+          <div>
+            <h3>Need Commercial Hub Early Access or an EU CRA Article 14 Readiness Audit?</h3>
+            <p>
+              Talk directly with maintainer <strong>Nguyen Thanh Nhan (VeriStack Studio)</strong> for fixed-price B2B
+              implementation, self-hosted security hardening, or commercial CRAGuard Hub onboarding. No fabricated checkout links or vanity claims.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">Request Readiness Audit</a>
+            <a class="btn btn-secondary" href="mailto:nguyennhanqng123@gmail.com?subject=CRAGuard%20Commercial%20Hub%20%2F%20EU%20CRA%20Readiness%20Inquiry">Email Maintainer</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="governance">
+      <div class="container">
+        <div class="grid-2">
+          <article class="card">
+            <span class="pill pill-teal">OpenSSF Transparency</span>
+            <h3>AI-Assisted Development &amp; Deterministic Verification</h3>
+            <p>
+              CRAGuard is architected, reviewed, and maintained by <strong>Nguyen Thanh Nhan (NGrey9 / VeriStack Studio)</strong>.
+              AI coding tools assisted in accelerating implementation and expanding edge-case test coverage; every parser,
+              cryptographic primitive, SLA calculation, and security boundary is independently validated by offline automated
+              tests (<code>cargo clippy --all-targets -- -D warnings</code>, <code>cargo test</code>, <code>vitest run</code>,
+              and <code>node --test</code>) in CI across Linux and Windows.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-secondary btn-sm" href="https://github.com/NGrey9/craguard/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Read SECURITY.md</a>
+              <a class="btn btn-secondary btn-sm" href="https://ngrey9.github.io/veristack-studio/" target="_blank" rel="noopener noreferrer">Visit VeriStack Studio</a>
+            </div>
+          </article>
+
+          <div class="disclaimer-box" role="note">
+            <strong>Important Legal Disclaimer:</strong> CRAGuard (CLI, GitHub Action, and Hub server) is a technical
+            compliance evidence and SBOM/OpenVEX preparation tool only. It does <strong>not</strong> automatically submit
+            regulatory reports to ENISA or national CSIRTs and does <strong>not</strong> constitute legal advice. A qualified
+            human compliance or security officer within your organization remains solely responsible for verifying accuracy
+            and filing official notifications via the ENISA Single Reporting Platform (SRP) within EU Cyber Resilience Act
+            (Regulation (EU) 2024/2847) Article 14 deadlines.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        &copy; 2026 Nguyen Thanh Nhan / <a href="https://ngrey9.github.io/veristack-studio/" target="_blank" rel="noopener noreferrer">VeriStack Studio</a> (NGrey9). Released under the MIT License.
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/NGrey9/craguard" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        <a href="https://github.com/NGrey9/craguard/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./refund.html">Refund Policy</a>
+        <a href="mailto:nguyennhanqng123@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
