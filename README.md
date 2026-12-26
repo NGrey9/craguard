@@ -8,11 +8,14 @@
 [![OpenVEX v0.2.0](https://img.shields.io/badge/VEX-OpenVEX%20v0.2.0-14b8a6.svg)](./cli/src/openvex.rs)
 [![Node.js >= 24](https://img.shields.io/badge/Hub%20%26%20Action-Node.js%20%3E%3D24-38bdf8.svg)](./hub/package.json)
 
-**[Live SBOM & ENISA 24h Studio (v1.1.0)](https://ngrey9.github.io/craguard/)** · **[GitHub Repository](https://github.com/NGrey9/craguard)** · **[Security Policy](./SECURITY.md)** · **[EU CRA Readiness Audit Sprint](https://ngrey9.github.io/veristack-studio/#services)**
+**[Live SBOM & ENISA 24h Studio (v1.1.1)](https://ngrey9.github.io/craguard/)** · **[Buy Indie Pro ($49 USD)](https://buy.polar.sh/polar_cl_rkZydixJXerDisAccHGmJJnWnSppFGsuSI5vt4eA1JU)** · **[Buy Team CI ($149 USD)](https://buy.polar.sh/polar_cl_EspE4Y0w5jDkROFKunZtbQCoq6T9cqrluxIjs0kPsHI)** · **[GitHub Repository](https://github.com/NGrey9/craguard)** · **[Security Policy](./SECURITY.md)** · **[EU CRA Readiness Audit Sprint](https://ngrey9.github.io/veristack-studio/#services)**
 
-> **Live v1.1.0 Zero-Install Browser Studio (Strict CSP · 0 Bytes Uploaded):**
+> **Live v1.1.1 Zero-Install Browser Studio (Strict CSP · 0 Bytes Uploaded):**
 > **[https://ngrey9.github.io/craguard/#workbench](https://ngrey9.github.io/craguard/#workbench)**
 > Paste any **CycloneDX 1.5/1.6** or **SPDX 2.3 JSON** SBOM (or test 3 built-in enterprise scenarios) to compute a `0–100` EU CRA Readiness Score, run a live **24h / 72h / 14d ENISA Article 14 SLA countdown**, and export safe **ENISA Early-Warning Drafts (Markdown & JSON)** completely offline.
+>
+> **Commercial Pro Pack (Live USD Checkout via Polar.sh Merchant of Record):**
+> **[Indie Pro (`$49` one-time)](https://buy.polar.sh/polar_cl_rkZydixJXerDisAccHGmJJnWnSppFGsuSI5vt4eA1JU)** · **[Team CI (`$149` one-time)](https://buy.polar.sh/polar_cl_EspE4Y0w5jDkROFKunZtbQCoq6T9cqrluxIjs0kPsHI)** — Instant **License Key** + **`craguard-pro-v1.0.0.zip`** (`221,198 B`, SHA-256 `30b77eb4ecc89bbf88a44d864f6fa940015df8085c5ed24fdbedf2c1aa83b9a8`) & **`.sha256`** delivery (kept strictly separate from this public MIT repository).
 
 > **Important Legal Notice:** CRAGuard (`craguard` CLI, Companion GitHub Action, and `CRAGuard Hub`) is an automated technical evidence and compliance preparation toolkit only. It **does not** submit regulatory notifications to ENISA or national CSIRTs and **does not** constitute legal advice. A designated human officer within your organization remains solely responsible for reviewing accuracy and filing official notifications through the ENISA Single Reporting Platform (SRP) or designated CSIRT portal within statutory EU CRA deadlines.
 
@@ -219,19 +222,25 @@ In alignment with OpenSSF and EU enterprise software assurance expectations, we 
 
 ---
 
-## MIT Open Core vs. Commercial Hub & EU CRA Readiness Audits
+## MIT Open Core vs. Commercial Pro Pack (Polar.sh USD) & EU CRA Readiness Audits
 
-The entire `craguard` CLI, Companion GitHub Action, and self-hostable Hub codebase in this repository are licensed under the **MIT License**.
+The entire `craguard` Rust CLI, Companion GitHub Action, Browser Studio, and self-hostable Hub codebase in this repository are licensed under the **MIT License**.
 
-| Capability | MIT Open Core (`NGrey9/craguard`) | Managed Hub & Enterprise CRA Readiness (`VeriStack Studio`) |
+### Live Commercial Pro Pack (USD Checkout via Polar.sh Merchant of Record)
+
+- **CRAGuard Indie Pro (`$49 USD` one-time via Polar.sh MoR):** [Buy Indie Pro — $49 USD on Polar.sh](https://buy.polar.sh/polar_cl_rkZydixJXerDisAccHGmJJnWnSppFGsuSI5vt4eA1JU) — Instant **License Key** + deterministic **`craguard-pro-v1.0.0.zip`** (`221,198 B`) & **`.sha256`** download (EU CRA Art. 14 24h CTO/CISO operational playbook, Annex I/VII checklists, ENISA SRP Stage 1/2/3 JSON & Markdown templates, OpenVEX v0.2.0 triage policy, and standalone `triage-cve-sla.mjs` CLI).
+- **CRAGuard Team CI (`$149 USD` one-time, unlimited org seats, via Polar.sh MoR):** [Buy Team CI — $149 USD on Polar.sh](https://buy.polar.sh/polar_cl_EspE4Y0w5jDkROFKunZtbQCoq6T9cqrluxIjs0kPsHI) — Instant organization **License Key** + **`craguard-pro-v1.0.0.zip`** (`221,198 B`) & **`.sha256`**, reusable pinned-SHA org-wide GitHub Actions SARIF 2.1.0 SBOM gate (`craguard-org-sbom-gate.yml`), B2B upstream supplier CRA SBOM & 12h KEV notification contract addendum, full playbook/templates, and global VAT/GST tax invoice.
+- **Commercial Archive Integrity & Zero-Leak Separation (`craguard-pro-v1.0.0.zip`):** Paid Pro Pack templates and playbooks are delivered exclusively via Polar.sh File Download Benefit (never bundled inside this public MIT repository). Verify your downloaded archive offline against SHA-256 `30b77eb4ecc89bbf88a44d864f6fa940015df8085c5ed24fdbedf2c1aa83b9a8` (`221,198 B`). Covered by our [14-Day Refund Policy](./docs/refund.html).
+
+| Capability | MIT Open Core (`NGrey9/craguard`) | Commercial Pro Pack (`$49` / `$149` Polar.sh) & Enterprise CRA Readiness (`VeriStack Studio`) |
 | :--- | :--- | :--- |
-| Zero-dependency Rust CLI (`sbom`, `vex`, `scan`) | Included (MIT) | Included + custom lockfile/ecosystem extensions |
-| CycloneDX 1.6 SBOM + OpenVEX v0.2.0 + 24h/72h/14d SLA | Included (MIT) | Included + org-wide CI/CD rollout & policy templates |
-| Self-hosted Fastify + SQLite Hub (`hub/`) & Action (`action/`) | Included (MIT) | Managed deployment, flat per-org licensing (`$29` Pro / `$79` Scale planned via Polar.sh), or dedicated VPC install |
-| EU CRA Article 14 Readiness Audit & CSIRT Playbook | Community docs | Fixed-price technical audit, historical SBOM pipeline setup & ENISA SRP preparation workflow |
-| Support & SLA | GitHub Issues (best effort) | Direct engineering SLA via VeriStack Studio |
+| Zero-dependency Rust CLI (`sbom`, `vex`, `scan`) | Included (MIT) | Included + standalone `triage-cve-sla.mjs` SLA & SARIF triage CLI |
+| CycloneDX 1.6 SBOM + OpenVEX v0.2.0 + 24h/72h/14d SLA | Included (MIT) | Included + pinned-SHA org-wide GitHub Actions SARIF gate (`craguard-org-sbom-gate.yml`) & OpenVEX policy |
+| Self-hosted Fastify + SQLite Hub (`hub/`) & Action (`action/`) | Included (MIT) | Included + B2B supplier CRA addendum, CTO/CISO 24h playbook & ENISA SRP Stage 1/2/3 templates |
+| EU CRA Article 14 Readiness Audit & CSIRT Playbook | Community docs | One-time Pro Pack (`$49`/`$149` USD via Polar.sh) or fixed-price B2B Readiness Audit Sprint (`$2k–$18k`) |
+| Support & SLA | GitHub Issues (best effort) | 14-day Polar.sh refund guarantee · Direct engineering SLA via VeriStack Studio |
 
-Interested in commercial **CRAGuard Hub** early access or a fixed-price **EU CRA Readiness Audit Sprint**? Contact VeriStack Studio directly:
+Interested in a fixed-price **EU CRA Readiness Audit Sprint** or custom multi-repo rollout? Contact VeriStack Studio directly:
 
 - **EU CRA Readiness Audit Sprint (VeriStack Studio):** [https://ngrey9.github.io/veristack-studio/#services](https://ngrey9.github.io/veristack-studio/#services)
 - **Contact & Scope Form:** [https://ngrey9.github.io/veristack-studio/#contact](https://ngrey9.github.io/veristack-studio/#contact)

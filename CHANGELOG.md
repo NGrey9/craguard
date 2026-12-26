@@ -5,6 +5,12 @@ All notable changes to **CRAGuard** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-26
+
+### Added
+- Wired live **Polar.sh** Merchant of Record USD checkout links into `docs/index.html` and `README.md` for **CRAGuard Indie Pro (`$49` one-time)** and **CRAGuard Team CI (`$149` one-time)** with instant **License Key** + **`craguard-pro-v1.0.0.zip`** (`221,198 B`, SHA-256 `30b77eb4ecc89bbf88a44d864f6fa940015df8085c5ed24fdbedf2c1aa83b9a8`) & **`.sha256`** delivery (kept strictly separate from the public MIT repository).
+- Updated `tests/verify-repo.test.mjs` and added `tests/playwright-subpath-audit.py` (`/craguard/` Desktop `1440x900` & Mobile `390x844` + active XSS probe) enforcing exact `2/2` live Polar.sh checkout links, Strict CSP `connect-src 'none'`, and `0` `pro-pack/` leakage.
+
 ## [1.1.0] - 2026-12-26
 
 ### Added

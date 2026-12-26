@@ -15,6 +15,14 @@ const DOCS_DIR = path.join(ROOT, 'docs');
 const HTML_FILES = ['index.html', 'privacy.html', 'terms.html', 'refund.html'];
 const ALL_DOCS_FILES = [...HTML_FILES, 'styles.css', 'app.js', 'favicon.svg'];
 
+const POLAR_CRAGUARD_INDIE =
+  'https://buy.polar.sh/polar_cl_rkZydixJXerDisAccHGmJJnWnSppFGsuSI5vt4eA1JU';
+const POLAR_CRAGUARD_TEAM =
+  'https://buy.polar.sh/polar_cl_EspE4Y0w5jDkROFKunZtbQCoq6T9cqrluxIjs0kPsHI';
+const ALLOWED_POLAR_URLS = new Set([POLAR_CRAGUARD_INDIE, POLAR_CRAGUARD_TEAM]);
+const EXPECTED_PRO_ZIP_SHA256 =
+  '30b77eb4ecc89bbf88a44d864f6fa940015df8085c5ed24fdbedf2c1aa83b9a8';
+
 function loadBrowserWorkbench() {
   const sandbox = {
     module: { exports: {} },
@@ -245,7 +253,12 @@ test('GitHub Pages docs/ HTML pages have balanced tags, subpath-safe links, zero
       }
       if (value.startsWith('https://')) {
         const u = new URL(value);
-        assert.ok(u.hostname !== 'buy.polar.sh', `docs/${file}: fabricated Polar checkout URL forbidden`);
+        if (u.hostname === 'buy.polar.sh') {
+          assert.ok(
+            ALLOWED_POLAR_URLS.has(value),
+            `docs/${file}: unauthorized Polar.sh checkout URL ${value}`
+          );
+        }
         assert.ok(![['example', 'com'].join('.'), ['craguard', 'dev'].join('.')].includes(u.hostname), `docs/${file}: unowned/placeholder host ${u.hostname}`);
         continue;
       }
@@ -260,7 +273,9 @@ test('GitHub Pages docs/ HTML pages have balanced tags, subpath-safe links, zero
   }
 });
 
-test('Zero local paths, zero placeholders, zero fake Polar links, and zero internal notes across repository', () => {
+test('Zero local paths, zero placeholders, zero unauthorized Polar links, zero pro-pack leaks, and exact live USD checkouts', () => {
+  assert.equal(fs.existsSync(path.join(ROOT, 'pro-pack')), false, 'Commercial pro-pack/ must never leak into public MIT repo');
+
   const files = walkTrackedTextFiles(ROOT);
   const forbiddenPatterns = [
     { name: 'local workspace slug', re: new RegExp(['Make', 'Moneyv2'].join(''), 'i') },
@@ -270,19 +285,34 @@ test('Zero local paths, zero placeholders, zero fake Polar links, and zero inter
     { name: 'unfinished marker', re: new RegExp('\\b(?:' + ['TO', 'DO'].join('') + '|' + ['FIX', 'ME'].join('') + ')\\b') },
     { name: 'placeholder domain', re: new RegExp(['example', '\\.com'].join(''), 'i') },
     { name: 'unowned product domain', re: new RegExp(['craguard', '\\.dev'].join(''), 'i') },
-    { name: 'fabricated Polar checkout link', re: new RegExp(['buy\\.polar\\.sh/', 'polar_cl_'].join(''), 'i') },
     { name: 'internal review note', re: new RegExp(['Wave 1-', '6|Verifier Audit #', '133'].join(''), 'i') },
   ];
 
+  const polarUrlRe = /https:\/\/buy\.polar\.sh\/[A-Za-z0-9_-]+/g;
   for (const filePath of files) {
+    assert.ok(!filePath.toLowerCase().endsWith('.zip'), `ZIP archive must not leak into public MIT repo: ${filePath}`);
     const content = fs.readFileSync(filePath, 'utf8');
     const rel = path.relative(ROOT, filePath);
     for (const { name, re } of forbiddenPatterns) {
       assert.doesNotMatch(content, re, `${rel}: forbidden pattern "${name}" found`);
     }
+    for (const m of content.matchAll(polarUrlRe)) {
+      assert.ok(
+        ALLOWED_POLAR_URLS.has(m[0]),
+        `${rel}: unauthorized Polar.sh checkout URL "${m[0]}" found`
+      );
+    }
   }
 
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
+  const readmeMd = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+  const indexPolarSet = new Set([...indexHtml.matchAll(polarUrlRe)].map((m) => m[0]));
+  const readmePolarSet = new Set([...readmeMd.matchAll(polarUrlRe)].map((m) => m[0]));
+  assert.deepEqual(indexPolarSet, ALLOWED_POLAR_URLS, 'docs/index.html must contain exact 2/2 live Polar.sh checkout links');
+  assert.deepEqual(readmePolarSet, ALLOWED_POLAR_URLS, 'README.md must contain exact 2/2 live Polar.sh checkout links');
+  assert.ok(indexHtml.includes(EXPECTED_PRO_ZIP_SHA256), 'docs/index.html missing pinned craguard-pro-v1.0.0.zip SHA-256');
+  assert.ok(readmeMd.includes(EXPECTED_PRO_ZIP_SHA256), 'README.md missing pinned craguard-pro-v1.0.0.zip SHA-256');
+
   for (const required of [
     'https://github.com/NGrey9/craguard',
     'https://github.com/NGrey9/craguard/releases',
@@ -294,6 +324,10 @@ test('Zero local paths, zero placeholders, zero fake Polar links, and zero inter
     'craguard vex',
     'CycloneDX 1.6',
     'OpenVEX v0.2.0',
+    'craguard-pro-v1.0.0.zip',
+    '221,198 B',
+    POLAR_CRAGUARD_INDIE,
+    POLAR_CRAGUARD_TEAM,
   ]) {
     assert.ok(indexHtml.includes(required), `docs/index.html missing required reference: ${required}`);
   }
