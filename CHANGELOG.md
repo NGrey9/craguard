@@ -5,6 +5,16 @@ All notable changes to **CRAGuard** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-26
+
+### Added
+- **EU CRA Art. 14 SBOM Readiness & ENISA 24h Early-Warning Studio (`docs/`):**
+  - 100% client-side offline SBOM analyzer supporting both **CycloneDX 1.5/1.6** and **SPDX 2.3 JSON** with Strict CSP (`default-src 'none'; connect-src 'none'`), zero external CDN dependencies, zero raw HTML DOM sinks, and `docs/favicon.svg`.
+  - **3 Enterprise SBOM Presets:** (1) Compliant Release SBOM (`100/100` CRA Ready), (2) Actively Exploited Critical CVE Incident (activates real-time **24h ENISA Early Warning**, **72h Vulnerability Notification**, and **14d Final Report** countdown clocks), and (3) Non-Compliant Legacy Build (SPDX 2.3 missing `purl`, `supplier`, licenses, hashes & EOL components).
+  - **CRA Readiness Score (`0–100`) & Clause-Mapped Gap Diagnostics:** Scores NTIA/Annex I SBOM minimum elements, cryptographic hashes, SPDX licenses, CISA KEV vulnerabilities, and EOL dependencies with exact Regulation (EU) 2024/2847 clause references.
+  - **ENISA Article 14 24h Early-Warning Draft Studio:** Interactive manufacturer/CSIRT selector, simulated awareness-window offsets (`3h` / `20h <6h critical` / `26h breach`), live Markdown & JSON preview, and safe client-side `.md`/`.json` downloads with mandatory human-officer disclaimer.
+  - Expanded `tests/verify-repo.test.mjs` with v1.1.0 workbench unit tests, Strict CSP checks, and EU CRA Readiness Audit Sprint CTA assertions.
+
 ## [1.0.0] - 2026-12-26
 
 ### Added

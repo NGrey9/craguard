@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CRAGuard — Zero-Dependency Rust CLI &amp; Hub for EU CRA Article 14 Compliance</title>
-  <meta name="description" content="Open-source zero-dependency Rust CLI, CycloneDX 1.6 SBOM generator, OpenVEX v0.2.0 toolkit, Companion GitHub Action, and Continuous Post-Release Hub for EU Cyber Resilience Act (CRA) Article 14 compliance.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';">
+  <title>CRAGuard v1.1.0 — EU CRA Art. 14 SBOM Readiness &amp; ENISA 24h Early-Warning Studio</title>
+  <meta name="description" content="Zero-install client-side EU Cyber Resilience Act (CRA) Article 14 SBOM Readiness Workbench (CycloneDX 1.5/1.6 &amp; SPDX 2.3), live 24h/72h/14d ENISA SLA countdown, ENISA Early-Warning Draft generator, zero-dependency Rust CLI, OpenVEX v0.2.0 &amp; Hub.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -16,7 +18,7 @@
         <span class="brand-mark" aria-hidden="true">CG</span>
         <span>
           CRAGuard
-          <span class="brand-sub">EU CRA Article 14 · Open Source (MIT)</span>
+          <span class="brand-sub">v1.1.0 · EU CRA Art. 14 Studio · MIT Open Source</span>
         </span>
       </a>
 
@@ -26,12 +28,13 @@
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-links" id="primary-nav">
+          <li><a href="#workbench">SBOM Studio</a></li>
           <li><a href="#cra-article-14">EU CRA Art. 14</a></li>
           <li><a href="#architecture">Architecture</a></li>
           <li><a href="#cli-examples">CLI Examples</a></li>
-          <li><a href="#comparison">Open Core vs Enterprise</a></li>
+          <li><a href="#comparison">Readiness Audit</a></li>
           <li><a href="https://github.com/NGrey9/craguard" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a class="btn btn-primary btn-sm" href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">Enterprise Audit</a></li>
+          <li><a class="btn btn-primary btn-sm" href="https://ngrey9.github.io/veristack-studio/#services" target="_blank" rel="noopener noreferrer">CRA Readiness Sprint</a></li>
         </ul>
       </nav>
     </div>
@@ -45,23 +48,24 @@
             <span class="status-dot" aria-hidden="true"></span>
             MIT Open Source · 0 External Rust Crates · EU CRA Art. 14 Live Since 11 Sep 2026
           </span>
-          <h1>Continuous EU CRA Article 14 SBOM, OpenVEX &amp; 24h ENISA SLA Toolkit.</h1>
+          <h1>EU CRA Article 14 SBOM Readiness &amp; 24h ENISA Early-Warning Studio.</h1>
           <p class="hero-lead">
-            One-shot CI scanners go blind the second a software release ships. <strong>CRAGuard</strong> pairs a
-            zero-dependency Rust CLI (<code>craguard</code>) with a self-hostable Fastify + SQLite WAL Monitoring Hub
-            and Companion GitHub Action so engineering teams generate spec-compliant <strong>CycloneDX 1.6 SBOMs</strong>,
-            maintain <strong>OpenVEX v0.2.0</strong> attestations, and track statutory <strong>24h / 72h / 14d</strong>
-            ENISA deadlines across historical releases.
+            Audit any <strong>CycloneDX 1.5/1.6</strong> or <strong>SPDX 2.3</strong> SBOM right in your browser with
+            zero server uploads, compute a live <strong>0&ndash;100 CRA Readiness Score</strong>, trigger statutory
+            <strong>24h / 72h / 14d ENISA SLA countdowns</strong> on actively exploited CVEs, and export ready-to-review
+            <strong>ENISA Art. 14 Early-Warning Drafts</strong> (Markdown &amp; JSON) &mdash; backed by our
+            zero-dependency Rust CLI (<code>craguard</code>), OpenVEX v0.2.0 toolkit, and Continuous Post-Release Hub.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/NGrey9/craguard" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-            <a class="btn btn-secondary" href="https://github.com/NGrey9/craguard/releases" target="_blank" rel="noopener noreferrer">Releases (v1.0.0)</a>
-            <a class="btn btn-secondary" href="#cli-examples">CLI Quickstart</a>
+            <a class="btn btn-primary" href="#workbench">Launch Live SBOM &amp; ENISA Studio</a>
+            <a class="btn btn-secondary" href="https://ngrey9.github.io/veristack-studio/#services" target="_blank" rel="noopener noreferrer">Book EU CRA Readiness Audit Sprint</a>
+            <a class="btn btn-secondary" href="https://github.com/NGrey9/craguard" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            <a class="btn btn-secondary" href="https://github.com/NGrey9/craguard/releases" target="_blank" rel="noopener noreferrer">Releases</a>
           </div>
           <div class="trust-row">
+            <span>100% Offline Browser Workbench · Strict CSP</span>
             <span>Zero external crates in Rust CLI</span>
-            <span>CycloneDX 1.6 &amp; OpenVEX v0.2.0</span>
-            <span>Maintained by Nguyen Thanh Nhan (VeriStack Studio)</span>
+            <span>CycloneDX 1.6 · SPDX 2.3 · OpenVEX v0.2.0</span>
           </div>
         </div>
 
@@ -97,6 +101,171 @@
             Deterministic CI exit codes: <code>0</code> Clean · <code>2</code> Actively exploited KEV (24h ENISA clock active) · <code>1</code> Operational/traversal error.
           </p>
         </aside>
+      </div>
+    </section>
+
+    <section class="section" id="workbench">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">v1.1.0 Interactive Browser Workbench · Zero CDN · Strict CSP · 0 Bytes Uploaded</span>
+          <h2>EU CRA Art. 14 SBOM Readiness &amp; ENISA 24h Early-Warning Studio</h2>
+          <p>
+            Test <strong>3 realistic enterprise SBOM scenarios</strong> below &mdash; or paste your own
+            <strong>CycloneDX 1.5/1.6</strong> or <strong>SPDX 2.3 JSON</strong> &mdash; to evaluate CRA Annex I &amp;
+            Article 13/14 readiness, activate live <strong>24h / 72h / 14d ENISA clocks</strong>, and generate a safe
+            <strong>ENISA Art. 14 Early-Warning Draft</strong> in Markdown or JSON.
+          </p>
+        </div>
+
+        <div class="wb-shell">
+          <div class="wb-top">
+            <div>
+              <h3 class="wb-title">Client-Side CycloneDX &amp; SPDX Analyzer</h3>
+              <p class="wb-sub">
+                Switch presets to compare a 100/100 compliant release against an active CISA KEV 24h incident or a legacy SPDX 2.3 build missing <code>purl</code>, <code>supplier</code>, licenses &amp; hashes.
+              </p>
+            </div>
+            <div class="wb-badges">
+              <span class="pill pill-blue" id="sbom-format-badge">CycloneDX 1.6</span>
+              <span class="pill pill-teal">Offline · 0 Network Calls</span>
+            </div>
+          </div>
+
+          <div class="preset-grid" role="group" aria-label="Enterprise SBOM Scenarios">
+            <button type="button" class="preset-btn" id="btn-preset-compliant" aria-pressed="false">
+              <span class="preset-btn-top">
+                <span class="preset-num">Preset 1</span>
+                <span class="pill pill-teal">96&ndash;100 / 100</span>
+              </span>
+              <strong>Compliant Release SBOM</strong>
+              <small>CycloneDX 1.6 · 100% PURL, supplier, SHA-256 &amp; SPDX · 0 CVEs</small>
+            </button>
+
+            <button type="button" class="preset-btn is-active" id="btn-preset-kev-incident" aria-pressed="true">
+              <span class="preset-btn-top">
+                <span class="preset-num">Preset 2</span>
+                <span class="pill pill-rose">24H ENISA ACTIVE</span>
+              </span>
+              <strong>Actively Exploited Critical CVE Incident</strong>
+              <small>Triggers live 24h / 72h / 14d CRA Art. 14 clocks &amp; ENISA draft</small>
+            </button>
+
+            <button type="button" class="preset-btn" id="btn-preset-legacy-noncompliant" aria-pressed="false">
+              <span class="preset-btn-top">
+                <span class="preset-num">Preset 3</span>
+                <span class="pill pill-amber">CE BLOCKED</span>
+              </span>
+              <strong>Non-Compliant Legacy Build (SPDX 2.3)</strong>
+              <small>Missing purl, supplier, licenses &amp; hashes + OpenSSL/Log4j EOL</small>
+            </button>
+          </div>
+
+          <div class="wb-toolbar">
+            <label class="btn btn-secondary btn-sm file-btn" for="sbom-file-input">
+              Open Local .json SBOM
+              <input class="sr-only" id="sbom-file-input" type="file" accept=".json,application/json">
+            </label>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-analyze-sbom">Analyze SBOM JSON</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-clear-sbom">Clear</button>
+            <span class="mono wb-bytes" id="sbom-byte-count">0 bytes · Local browser memory only (0 network requests)</span>
+          </div>
+
+          <label class="sr-only" for="sbom-input">CycloneDX 1.5/1.6 or SPDX 2.3 JSON SBOM Input</label>
+          <textarea
+            class="sbom-textarea"
+            id="sbom-input"
+            spellcheck="false"
+            placeholder="Paste CycloneDX 1.5/1.6 JSON or SPDX 2.3 JSON here, or select a preset above..."
+          ></textarea>
+
+          <div class="cra-verdict" id="cra-verdict" role="status" aria-live="polite">
+            <div class="verdict-left">
+              <span class="pill pill-blue">READY</span>
+              <span class="verdict-headline">Select a preset or paste SBOM JSON to compute EU CRA Readiness</span>
+            </div>
+            <div class="verdict-score tabular">
+              <span>Score: 0 / 100</span>
+            </div>
+          </div>
+
+          <div class="enisa-clock-panel clock-standby" id="enisa-clock-panel" aria-live="polite"></div>
+
+          <div class="wb-score-grid" id="cra-score-grid"></div>
+
+          <h4 class="wb-section-title">EU CRA Article 13 / 14 &amp; Annex I Findings</h4>
+          <div class="table-wrap">
+            <table class="compare-table findings-table">
+              <thead>
+                <tr>
+                  <th>Severity</th>
+                  <th>CRA Clause</th>
+                  <th>Component / Scope</th>
+                  <th>Finding &amp; Remediation</th>
+                </tr>
+              </thead>
+              <tbody id="cra-findings-body">
+                <tr>
+                  <td colspan="4">Run SBOM analysis to inspect EU CRA gaps and CISA KEV matches.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="enisa-studio">
+            <div class="enisa-studio-head">
+              <div>
+                <h4 class="wb-section-title">ENISA Article 14 24h Early-Warning Draft Generator</h4>
+                <p class="wb-sub">
+                  Customize manufacturer &amp; coordinator CSIRT details locally, preview Markdown or JSON, and export cleanly for Legal / AppSec review.
+                </p>
+              </div>
+              <div class="draft-tabs" role="tablist" aria-label="ENISA Draft Format">
+                <button type="button" class="draft-tab is-active" id="btn-draft-md" role="tab" aria-selected="true">Markdown Draft</button>
+                <button type="button" class="draft-tab" id="btn-draft-json" role="tab" aria-selected="false">JSON Payload</button>
+              </div>
+            </div>
+
+            <div class="enisa-meta-grid">
+              <div class="field-box">
+                <label for="enisa-manufacturer">Legal Manufacturer Entity</label>
+                <input type="text" id="enisa-manufacturer" class="wb-input" value="EuroPay Gateway AG" maxlength="100">
+              </div>
+              <div class="field-box">
+                <label for="enisa-csirt">Coordinator CSIRT / Member State</label>
+                <select id="enisa-csirt" class="wb-input">
+                  <option value="DE (BSI)" selected>Germany — BSI (DE)</option>
+                  <option value="FR (ANSSI)">France — ANSSI / CERT-FR (FR)</option>
+                  <option value="NL (NCSC-NL)">Netherlands — NCSC-NL (NL)</option>
+                  <option value="IE (NCSC-IE)">Ireland — NCSC-IE (IE)</option>
+                  <option value="SE (CERT-SE)">Sweden — CERT-SE (SE)</option>
+                  <option value="AT (CERT.at)">Austria — CERT.at (AT)</option>
+                  <option value="EU (ENISA SRP)">EU-Wide — ENISA SRP</option>
+                </select>
+              </div>
+              <div class="field-box">
+                <label for="enisa-email">Security Officer Contact Email</label>
+                <input type="email" id="enisa-email" class="wb-input" value="psirt@europay-demo.invalid" maxlength="100">
+              </div>
+              <div class="field-box">
+                <span class="field-box-label">Simulate Awareness Clock Offset</span>
+                <div class="offset-row" role="group" aria-label="Simulate Awareness Window">
+                  <button type="button" class="offset-btn is-active" id="btn-offset-3h" aria-pressed="true">3h ago</button>
+                  <button type="button" class="offset-btn" id="btn-offset-20h" aria-pressed="false">20h (&lt;6h)</button>
+                  <button type="button" class="offset-btn" id="btn-offset-26h" aria-pressed="false">26h (Breach)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="enisa-export-bar">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-download-enisa-md">Download Early-Warning Draft (.md)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-download-enisa-json">Download ENISA Payload (.json)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-enisa-draft">Copy Draft to Clipboard</button>
+              <span class="export-feedback" id="cra-export-feedback" role="status" aria-live="polite"></span>
+            </div>
+
+            <pre class="draft-pre"><code id="enisa-draft-output">Analyzing SBOM...</code></pre>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -310,12 +479,13 @@
     <section class="section" id="comparison">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Open Core &amp; Enterprise Readiness</span>
-          <h2>MIT Open Core vs. VeriStack Studio Enterprise Readiness Audits</h2>
+          <span class="eyebrow">Open Core &amp; EU CRA Readiness Audit Sprint</span>
+          <h2>MIT Open Core vs. VeriStack Studio EU CRA Readiness Audit Sprint</h2>
           <p>
             Use the full Rust CLI, Companion Action, and self-hostable Hub forever under the MIT License — or partner with
-            <strong>VeriStack Studio</strong> for fixed-price EU CRA Article 14 readiness engineering, managed flat-org Hub
-            deployment (planned <code>$29</code> Pro / <code>$79</code> Scale per org via Polar.sh), and custom CI integration.
+            <strong>VeriStack Studio</strong> for a fixed-price <strong>EU CRA Readiness Audit Sprint</strong>
+            (<code>$2,000&ndash;$3,000</code> Stage 1 Blueprint &rarr; <code>$6,000&ndash;$18,000</code> Stage 2 Production
+            Rollout), managed flat-org Hub deployment (planned <code>$29</code> Pro / <code>$79</code> Scale per org), and custom CI integration.
           </p>
         </div>
 
@@ -325,7 +495,7 @@
               <tr>
                 <th>Capability</th>
                 <th>MIT Open Core (<code>NGrey9/craguard</code>)</th>
-                <th>Enterprise Readiness Audit &amp; Managed Hub (VeriStack Studio)</th>
+                <th>EU CRA Readiness Audit Sprint &amp; Managed Hub (VeriStack Studio)</th>
               </tr>
             </thead>
             <tbody>
@@ -346,13 +516,13 @@
               </tr>
               <tr>
                 <td>EU CRA Article 14 Audit &amp; ENISA SRP Prep</td>
-                <td>JSON/Markdown draft templates &amp; CSV export</td>
-                <td>Fixed-price Readiness Audit &amp; CSIRT escalation runbook engineering</td>
+                <td>Browser Studio &amp; Hub JSON/Markdown drafts</td>
+                <td>Fixed-price EU CRA Readiness Audit Sprint &amp; 24h CSIRT tabletop drill</td>
               </tr>
               <tr>
                 <td>Security Assurance &amp; Support</td>
                 <td>GitHub Issues &amp; 48h security policy acknowledgement</td>
-                <td>Dedicated engineering SLA &amp; direct email/async milestone delivery</td>
+                <td>100% Client IP transfer, engineering SLA &amp; 14-day bug-fix warranty</td>
               </tr>
             </tbody>
           </table>
@@ -360,15 +530,17 @@
 
         <div class="cta-band">
           <div>
-            <h3>Need Commercial Hub Early Access or an EU CRA Article 14 Readiness Audit?</h3>
+            <h3>Ready for a Fixed-Scope EU CRA Readiness Audit Sprint?</h3>
             <p>
               Talk directly with maintainer <strong>Nguyen Thanh Nhan (VeriStack Studio)</strong> for fixed-price B2B
-              implementation, self-hosted security hardening, or commercial CRAGuard Hub onboarding. No fabricated checkout links or vanity claims.
+              CRA Article 14 pipeline rollouts, 24h ENISA tabletop drills, or commercial CRAGuard Hub onboarding.
             </p>
           </div>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">Request Readiness Audit</a>
-            <a class="btn btn-secondary" href="mailto:nguyennhanqng123@gmail.com?subject=CRAGuard%20Commercial%20Hub%20%2F%20EU%20CRA%20Readiness%20Inquiry">Email Maintainer</a>
+            <a class="btn btn-primary" href="https://ngrey9.github.io/veristack-studio/#services" target="_blank" rel="noopener noreferrer">Book EU CRA Readiness Audit Sprint</a>
+            <a class="btn btn-secondary" href="https://github.com/NGrey9/craguard" target="_blank" rel="noopener noreferrer">Inspect MIT Repo</a>
+            <a class="btn btn-secondary" href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">Direct Contact</a>
+            <a class="btn btn-secondary" href="mailto:nguyennhanqng123@gmail.com?subject=CRAGuard%20EU%20CRA%20Readiness%20Audit%20Sprint">Email Maintainer</a>
           </div>
         </div>
       </div>
@@ -394,7 +566,7 @@
           </article>
 
           <div class="disclaimer-box" role="note">
-            <strong>Important Legal Disclaimer:</strong> CRAGuard (CLI, GitHub Action, and Hub server) is a technical
+            <strong>Important Legal Disclaimer:</strong> CRAGuard (Browser Studio, CLI, GitHub Action, and Hub server) is a technical
             compliance evidence and SBOM/OpenVEX preparation tool only. It does <strong>not</strong> automatically submit
             regulatory reports to ENISA or national CSIRTs and does <strong>not</strong> constitute legal advice. A qualified
             human compliance or security officer within your organization remains solely responsible for verifying accuracy
@@ -414,6 +586,7 @@
       <div class="footer-links">
         <a href="https://github.com/NGrey9/craguard" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
         <a href="https://github.com/NGrey9/craguard/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://ngrey9.github.io/veristack-studio/#services" target="_blank" rel="noopener noreferrer">CRA Audit Sprint</a>
         <a href="./privacy.html">Privacy</a>
         <a href="./terms.html">Terms</a>
         <a href="./refund.html">Refund Policy</a>

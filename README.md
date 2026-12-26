@@ -8,7 +8,11 @@
 [![OpenVEX v0.2.0](https://img.shields.io/badge/VEX-OpenVEX%20v0.2.0-14b8a6.svg)](./cli/src/openvex.rs)
 [![Node.js >= 24](https://img.shields.io/badge/Hub%20%26%20Action-Node.js%20%3E%3D24-38bdf8.svg)](./hub/package.json)
 
-**[Documentation & Landing Site](https://ngrey9.github.io/craguard/)** · **[GitHub Repository](https://github.com/NGrey9/craguard)** · **[Security Policy](./SECURITY.md)** · **[VeriStack Studio](https://ngrey9.github.io/veristack-studio/)**
+**[Live SBOM & ENISA 24h Studio (v1.1.0)](https://ngrey9.github.io/craguard/)** · **[GitHub Repository](https://github.com/NGrey9/craguard)** · **[Security Policy](./SECURITY.md)** · **[EU CRA Readiness Audit Sprint](https://ngrey9.github.io/veristack-studio/#services)**
+
+> **Live v1.1.0 Zero-Install Browser Studio (Strict CSP · 0 Bytes Uploaded):**
+> **[https://ngrey9.github.io/craguard/#workbench](https://ngrey9.github.io/craguard/#workbench)**
+> Paste any **CycloneDX 1.5/1.6** or **SPDX 2.3 JSON** SBOM (or test 3 built-in enterprise scenarios) to compute a `0–100` EU CRA Readiness Score, run a live **24h / 72h / 14d ENISA Article 14 SLA countdown**, and export safe **ENISA Early-Warning Drafts (Markdown & JSON)** completely offline.
 
 > **Important Legal Notice:** CRAGuard (`craguard` CLI, Companion GitHub Action, and `CRAGuard Hub`) is an automated technical evidence and compliance preparation toolkit only. It **does not** submit regulatory notifications to ENISA or national CSIRTs and **does not** constitute legal advice. A designated human officer within your organization remains solely responsible for reviewing accuracy and filing official notifications through the ENISA Single Reporting Platform (SRP) or designated CSIRT portal within statutory EU CRA deadlines.
 
@@ -227,8 +231,9 @@ The entire `craguard` CLI, Companion GitHub Action, and self-hostable Hub codeba
 | EU CRA Article 14 Readiness Audit & CSIRT Playbook | Community docs | Fixed-price technical audit, historical SBOM pipeline setup & ENISA SRP preparation workflow |
 | Support & SLA | GitHub Issues (best effort) | Direct engineering SLA via VeriStack Studio |
 
-Interested in commercial **CRAGuard Hub** early access or a fixed-price **EU CRA Article 14 Readiness Audit**? Contact VeriStack Studio directly:
+Interested in commercial **CRAGuard Hub** early access or a fixed-price **EU CRA Readiness Audit Sprint**? Contact VeriStack Studio directly:
 
+- **EU CRA Readiness Audit Sprint (VeriStack Studio):** [https://ngrey9.github.io/veristack-studio/#services](https://ngrey9.github.io/veristack-studio/#services)
 - **Contact & Scope Form:** [https://ngrey9.github.io/veristack-studio/#contact](https://ngrey9.github.io/veristack-studio/#contact)
 - **Direct Email:** [nguyennhanqng123@gmail.com](mailto:nguyennhanqng123@gmail.com)
 
